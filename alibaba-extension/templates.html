@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plantillas - Alibaba Price Inquiry</title>
+  <link rel="stylesheet" href="templates.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">📝</span>
+        <div>
+          <h1>Gestión de Plantillas</h1>
+          <p>Creá y editá tus mensajes de consulta</p>
+        </div>
+      </div>
+      <button class="btn-new" id="btn-new">+ Nueva plantilla</button>
+    </div>
+  </header>
+
+  <div class="variables-bar">
+    <span class="var-label">Variables disponibles:</span>
+    <code>{nombre}</code><code>{empresa}</code><code>{pais}</code>
+    <code>{email}</code><code>{telefono}</code><code>{cantidad}</code>
+    <code>{producto}</code><code>{direccion}</code>
+  </div>
+
+  <div class="layout">
+    <!-- Lista de plantillas -->
+    <aside class="sidebar">
+      <div id="template-list"></div>
+    </aside>
+
+    <!-- Editor -->
+    <main class="editor-panel" id="editor-panel">
+      <div class="editor-empty" id="editor-empty">
+        <span>📄</span>
+        <p>Seleccioná una plantilla para editarla</p>
+      </div>
+
+      <div class="editor-form hidden" id="editor-form">
+        <div class="editor-top">
+          <div class="form-group">
+            <label>Nombre de la plantilla</label>
+            <input type="text" id="tpl-name" placeholder="Ej: Consulta de precio estándar" />
+          </div>
+          <div class="editor-top-actions">
+            <button class="btn-active" id="btn-set-active">⭐ Usar como activa</button>
+            <button class="btn-delete" id="btn-delete">🗑 Eliminar</button>
+          </div>
+        </div>
+
+        <div class="form-group grow">
+          <label>Contenido del mensaje</label>
+          <textarea id="tpl-body" placeholder="Escribí tu mensaje aquí..."></textarea>
+        </div>
+
+        <div class="editor-preview-toggle">
+          <button class="btn-toggle active" id="toggle-edit" data-mode="edit">✏️ Editar</button>
+          <button class="btn-toggle" id="toggle-preview" data-mode="preview">👁 Vista previa</button>
+        </div>
+
+        <div id="preview-box" class="preview-box hidden"></div>
+
+        <div class="editor-footer">
+          <span class="active-badge hidden" id="active-badge">⭐ Plantilla activa</span>
+          <button class="btn-save" id="btn-save">Guardar cambios</button>
+        </div>
+
+        <div class="toast" id="toast-editor"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="templates.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+/* ── Card button (search results) ─────────────────────────────────────── */
+
+.aiq-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #e65c00, #f9a825);
+  color: #fff !important;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(230, 92, 0, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  margin-top: 6px;
+  text-decoration: none !important;
+  z-index: 9999;
+  position: relative;
+}
+
+.aiq-card-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(230, 92, 0, 0.5);
+  opacity: 0.93;
+}
+
+.aiq-card-btn:active {
+  transform: scale(0.96);
+}
+
+/* Fallback wrapper when no action area is found */
+.aiq-card-btn-wrapper {
+  padding: 6px 10px 10px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ── Floating inquiry button ───────────────────────────────────────────── */
+#alibaba-inquiry-btn {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 999999;
+  background: linear-gradient(135deg, #e65c00, #f9a825);
+  color: white;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(230, 92, 0, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  user-select: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+#alibaba-inquiry-btn:hover {
+  transform: scale(1.06) translateY(-2px);
+  box-shadow: 0 6px 24px rgba(230, 92, 0, 0.55);
+}
+
+#alibaba-inquiry-btn:active {
+  transform: scale(0.97);
+}
+
+.aiq-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.aiq-label {
+  text-align: center;
+  color: white;
+}
+
+/* Modal overlay */
+#aiq-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#aiq-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 540px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.aiq-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #e65c00, #f9a825);
+  color: white;
+}
+
+.aiq-modal-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.aiq-modal-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.aiq-modal-close:hover { background: rgba(255,255,255,0.35); }
+
+.aiq-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.aiq-meta {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 14px;
+  border: 1px solid #eee;
+  line-height: 1.7;
+}
+
+.aiq-label-field {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+#aiq-message {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  color: #1a1a2e;
+  box-sizing: border-box;
+}
+
+#aiq-message:focus {
+  outline: none;
+  border-color: #e65c00;
+}
+
+.aiq-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.aiq-btn-primary, .aiq-btn-secondary {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: inherit;
+}
+
+.aiq-btn-primary {
+  background: linear-gradient(135deg, #e65c00, #f9a825);
+  color: white;
+}
+
+.aiq-btn-secondary {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.aiq-btn-primary:hover, .aiq-btn-secondary:hover { opacity: 0.85; }
+.aiq-btn-primary:active, .aiq-btn-secondary:active { transform: scale(0.97); }
+
+#aiq-status {
+  margin-top: 10px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-height: 30px;
+}
+
+.aiq-status-success {
+  background: #f0fff4;
+  color: #22863a;
+  border: 1px solid #c3e6cb;
+}
+
+.aiq-status-warning {
+  background: #fff8e5;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+/* Send options row */
+.aiq-send-options {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.aiq-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  user-select: none;
+}
+
+.aiq-checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: #e65c00;
+}
+
+/* Auto-fill / status banner */
+#aiq-autofill-banner,
+.aiq-banner-ok,
+.aiq-banner-warn {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999999;
+  max-width: 90vw;
+  text-align: center;
+  animation: aiq-slide-down 0.3s ease;
+}
+
+#aiq-autofill-banner,
+.aiq-banner-ok {
+  background: #28a745;
+  color: white;
+  box-shadow: 0 4px 14px rgba(40,167,69,0.4);
+}
+
+.aiq-banner-warn {
+  background: #fff3cd;
+  color: #856404;
+  border: 1.5px solid #ffc107;
+  box-shadow: 0 4px 14px rgba(255,193,7,0.3);
+}
+
+@keyframes aiq-slide-down {
+  from { top: -50px; opacity: 0; }
+  to   { top: 16px;  opacity: 1; }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chats Guardados - Alibaba Price Inquiry</title>
+  <link rel="stylesheet" href="chats.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">💬</span>
+        <div>
+          <h1>Alibaba Price Inquiry</h1>
+          <p>Historial de consultas y respuestas</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-n" id="total-count">0</span>
+          <span class="stat-l">Consultas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n" id="replied-count">0</span>
+          <span class="stat-l">Con respuesta</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="🔍 Buscar por producto o vendedor..." />
+    <select id="filter-status">
+      <option value="all">Todas</option>
+      <option value="replied">Con respuesta</option>
+      <option value="pending">Sin respuesta</option>
+    </select>
+    <button class="btn-export" id="export-csv">⬇ Exportar CSV</button>
+    <button class="btn-danger-sm" id="clear-all">🗑 Borrar todo</button>
+  </div>
+
+  <main id="chats-container">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">📭</div>
+      <h2>No hay consultas guardadas</h2>
+      <p>Cuando envíes una consulta desde una página de producto de Alibaba, aparecerá aquí.</p>
+    </div>
+  </main>
+
+  <!-- Detalle de inquiry (panel lateral) -->
+  <div id="detail-overlay" class="detail-overlay hidden">
+    <div class="detail-panel">
+      <div class="detail-header">
+        <h2 id="detail-product-name">Producto</h2>
+        <button id="detail-close" class="detail-close">✕</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta" id="detail-meta"></div>
+        <div class="detail-section">
+          <h3>📤 Mensaje enviado</h3>
+          <pre id="detail-message" class="message-box"></pre>
+        </div>
+        <div class="detail-section" id="replies-section">
+          <h3>📥 Respuestas del vendedor</h3>
+          <div id="replies-list"></div>
+          <div class="add-reply-area">
+            <h4>+ Agregar respuesta manualmente</h4>
+            <textarea id="manual-reply" rows="4" placeholder="Pegá aquí la respuesta del vendedor..."></textarea>
+            <button class="btn-add-reply" id="add-reply-btn">Guardar respuesta</button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <a id="detail-open-url" href="#" target="_blank" class="btn-visit">🔗 Ver producto en Alibaba</a>
+          <button id="detail-delete" class="btn-delete-inquiry">🗑 Eliminar consulta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="chats.js"></script>
+</body>
+</html>

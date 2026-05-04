@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alibaba Price Inquiry</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="logo" class="logo" />
+    <div>
+      <h1>Alibaba Price Inquiry</h1>
+      <p class="subtitle">Configura tus datos y plantilla de mensaje</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="config">Mis datos</button>
+    <button class="tab" data-tab="template">Mensaje</button>
+    <button class="tab" data-tab="chats-link">Chats guardados</button>
+  </div>
+
+  <!-- TAB: Configuración de datos -->
+  <div class="tab-content active" id="tab-config">
+    <div class="form-group">
+      <label>Nombre completo</label>
+      <input type="text" id="name" placeholder="Ej: Juan García" />
+    </div>
+    <div class="form-group">
+      <label>Empresa</label>
+      <input type="text" id="company" placeholder="Ej: Mi Empresa S.A." />
+    </div>
+    <div class="form-group">
+      <label>País</label>
+      <input type="text" id="country" placeholder="Ej: Argentina" />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Ej: juan@miempresa.com" />
+    </div>
+    <div class="form-group">
+      <label>Teléfono / WhatsApp</label>
+      <input type="text" id="phone" placeholder="Ej: +54 11 1234-5678" />
+    </div>
+    <div class="form-group">
+      <label>Cantidad típica a pedir</label>
+      <input type="text" id="quantity" placeholder="Ej: 500 unidades" />
+    </div>
+    <div class="form-group">
+      <label>Dirección</label>
+      <input type="text" id="address" placeholder="Ej: Av. Corrientes 1234, Buenos Aires" />
+    </div>
+    <button class="btn-primary" id="save-config">Guardar datos</button>
+    <div class="toast" id="toast-config"></div>
+  </div>
+
+  <!-- TAB: Plantilla de mensaje -->
+  <div class="tab-content" id="tab-template">
+    <p class="hint">
+      Variables disponibles: <code>{nombre}</code>, <code>{empresa}</code>, <code>{pais}</code>,
+      <code>{email}</code>, <code>{telefono}</code>, <code>{cantidad}</code>, <code>{producto}</code>, <code>{direccion}</code>
+    </p>
+    <div class="form-group">
+      <label>Plantilla activa</label>
+      <div class="template-selector-row">
+        <select id="template-select"></select>
+        <button class="btn-icon" id="delete-template" title="Eliminar plantilla">🗑</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Contenido</label>
+      <textarea id="template" rows="10" placeholder="Escribí tu mensaje aquí..."></textarea>
+    </div>
+    <div class="template-actions">
+      <button class="btn-secondary" id="new-template">+ Nueva plantilla</button>
+      <button class="btn-primary" id="save-template">Guardar cambios</button>
+    </div>
+    <button class="btn-outline full-width" id="open-templates">📂 Gestionar todas las plantillas</button>
+    <div class="toast" id="toast-template"></div>
+  </div>
+
+  <!-- TAB: Link a chats -->
+  <div class="tab-content" id="tab-chats-link">
+    <div class="chats-summary" id="chats-summary">
+      <div class="stat-box">
+        <span class="stat-number" id="total-sent">0</span>
+        <span class="stat-label">Consultas enviadas</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" id="total-replied">0</span>
+        <span class="stat-label">Respuestas recibidas</span>
+      </div>
+    </div>
+    <button class="btn-primary full-width" id="open-chats">
+      Ver todos los chats guardados
+    </button>
+    <button class="btn-danger full-width" id="clear-all">
+      Borrar todos los datos
+    </button>
+    <div class="toast" id="toast-chats"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
